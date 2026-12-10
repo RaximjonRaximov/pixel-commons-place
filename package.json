@@ -1,0 +1,12 @@
+{
+  "name": "pixel-commons-place",
+  "version": "1.0.0",
+  "description": "Real-time collaborative pixel canvas with live SSE sync, cooldowns, timelapse replay, heatmap, leaderboard and PNG export",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js", "test": "node --test test/*.test.js" },
+  "keywords": ["pixel-art", "collaborative", "realtime", "sse", "canvas", "place", "express"],
+  "author": "Raximjon Raximov",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.19.2" }
+}

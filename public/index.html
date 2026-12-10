@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Pixel Commons — Collaborative Canvas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🟪</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <header class="hud top">
+    <div class="brand">PIXEL<span>COMMONS</span></div>
+    <div class="chip live"><i></i><b id="online">0</b> online</div>
+    <div class="chip" id="coords">(0, 0)</div>
+    <div class="spacer"></div>
+    <input id="name" placeholder="Your name" maxlength="20" />
+    <button class="tbtn" id="btn-heat" title="Heatmap (H)">🔥 Heatmap</button>
+    <button class="tbtn" id="btn-lapse" title="Timelapse (T)">⏱ Timelapse</button>
+    <a class="tbtn" id="btn-png" href="/api/board.png?scale=8" download>⬇ PNG</a>
+    <button class="tbtn" id="btn-panel" title="Stats panel">☰</button>
+  </header>
+
+  <aside class="hud panel" id="panel">
+    <section><h3>Live feed</h3><ul id="feed" class="feed"></ul></section>
+    <section><h3>Top artists</h3><ol id="leaders" class="leaders"></ol></section>
+    <section><h3>Canvas</h3><div id="stats" class="stats"></div><div id="usage" class="usage"></div></section>
+    <section><h3>Minimap</h3><canvas id="mini" width="160" height="160"></canvas></section>
+  </aside>
+
+  <div class="hud info hidden" id="info"></div>
+
+  <footer class="hud bottom" id="placer">
+    <div class="palette" id="palette"></div>
+    <button class="place" id="btn-place"><span id="place-label">Place pixel</span><svg viewBox="0 0 36 36" class="ring"><circle cx="18" cy="18" r="15" id="ring" /></svg></button>
+  </footer>
+
+  <footer class="hud bottom hidden" id="lapse">
+    <button class="tbtn" id="lp-play">▶</button>
+    <input type="range" id="lp-range" min="0" max="0" value="0" />
+    <span id="lp-label" class="lp-label">0 / 0</span>
+    <select id="lp-speed"><option value="1">1×</option><option value="5" selected>5×</option><option value="25">25×</option><option value="100">100×</option></select>
+    <button class="tbtn" id="lp-exit">✕ Exit</button>
+  </footer>
+
+  <div class="help hud" id="help">Drag to pan · scroll to zoom · click a pixel to select · <kbd>1-9</kbd> colors · <kbd>Space</kbd> place</div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
